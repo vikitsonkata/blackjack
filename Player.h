@@ -16,8 +16,8 @@ public:
 	Player(const std::string& name) : name(name), score(0) {}
 	void addCard(const Card& card) {
 		hand.push_back(card);
-		score += card.getRank(); // Assuming score is the sum of card ranks
-		if (card.getRank() == 1) { // Assuming Ace is worth 1 point
+		score += card.getValue(); // Assuming score is the sum of card ranks
+		if (card.getValue() == 1) { // Assuming Ace is worth 1 point
 			bonus.push_back(ACE_BONUS); // Bonus for Ace
 		}
 	}
@@ -56,6 +56,12 @@ public:
 	const std::string& getName() const {
 		return name;
 	}
+	void setActive(bool isActive) {
+		active = isActive;
+	}
+	bool isActive() const {
+		return active;
+	}
 	bool operator<(const Player& other) const {
 		return getFinalScore() < other.getFinalScore();
 	}
@@ -69,6 +75,7 @@ public:
 private:
 	std::string name;
 	int score;
+	bool active = true; // Player's active status
 	std::vector<int> bonus = {}; // Bonus points, if applicable
 	std::vector<Card> hand; // Player's hand of cards
 };

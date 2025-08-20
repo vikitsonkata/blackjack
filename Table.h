@@ -14,6 +14,9 @@ class Table
 {
 public:
 	Table() : deck() {}
+	Deck& getDeck() {
+		return deck;
+	}
 	void addPlayer(const Player& player) {
 		players.push_back(player);
 	}
@@ -34,6 +37,7 @@ public:
 					noCardDrawn = false; // At least one card was drawn
 				}
 				else {
+					player.setActive(false); // Player does not want a card
 					std::cout << player.getName() << " does not want a card.\n";
 					break; // Stop dealing cards to this player
 				}
@@ -41,12 +45,13 @@ public:
 		}
 		return !noCardDrawn; 
 	}
-	void printTable() const {
+	void printTable() {
 		std::cout << "Table:\n";
-		for (const auto& player : players) {
+		for (auto& player : players) {
 			player.printHand();
 			if (player.getFinalScore() < 0) {
 				std::cout << "-> Score: BUST\n";
+				player.setActive(false);
 			}
 			else {
 				std::cout << "-> Score: " << player.getScore()
@@ -95,10 +100,15 @@ public:
 		std::cout << "Winner: " << winner.getName() 
 			<< " with score: " << winner.getFinalScore() << "\n";
     }
-	void reset() {
-		players.clear();
+
+	void reInit() {
+		clearPlayerHands();
 		winner = Player();
 		deck = Deck(); // Reinitialize the deck
+	}
+	void reset() {
+		players.clear();
+		reInit();
 	}
 	void shuffleDeck() {
 		deck.shuffle();

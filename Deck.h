@@ -38,6 +38,9 @@ public:
 			std::cout << card << std::endl;
 		}
 	}
+	void addCard(const Card& card) {
+		cards.push_back(card);
+	}
 private:
 	std::vector<Card> cards;
 };
